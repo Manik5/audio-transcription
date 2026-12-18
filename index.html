@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Audio Transcription</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand"><img width="48" height="48" src="icon.svg" alt="">Audio Transcription</div>
+      <button id="enlarge">
+        <b aria-hidden="true">A+</b><span>Testo grande</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <article>
+      <section id="home">
+        <img class="illustration" src="voice.svg" width="286" height="138" alt="">
+        <h1 tabindex="-1">Trascrivi un vocale</h1>
+        <p>Scegli un file audio e leggi il messaggio qui.</p>
+        <input hidden id="file" type="file" accept="audio/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.webm,application/ogg">
+        <button id="choose" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-9h17l-3 9a2 2 0 0 1-2 1H5q-2 0-2-1Z"/></svg>
+          Scegli audio
+        </button>
+        <button id="sample" class="link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>
+          Prova con un esempio
+        </button>
+      </section>
+      <section id="busy" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 tabindex="-1">Sto trascrivendo…</h1>
+        <p>Lascia aperta questa schermata.<br>Potrebbe volerci qualche minuto.</p>
+        <button class="secondary" id="cancel">Annulla</button>
+      </section>
+      <section id="result" hidden>
+        <h1 tabindex="-1">Il tuo messaggio</h1>
+        <p id="text" dir="auto"></p>
+        <div class="actions">
+          <button class="primary" id="copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></svg>
+            <span aria-live="polite">Copia testo</span>
+          </button>
+          <button class="secondary" id="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+            <span>Ascolta</span>
+          </button>
+        </div>
+        <p id="notice" role="status">Riascolta l’audio per verificare i dettagli importanti.</p>
+        <button id="again" class="link">Trascrivi un altro audio</button>
+      </section>
+      <section id="problem" hidden>
+        <h1 tabindex="-1">Qualcosa è andato storto</h1>
+        <p role="alert"></p>
+        <button class="primary" id="back">Torna all’inizio</button>
+      </section>
+      <label id="settings">
+        Lingua dell’audio
+        <select id="language">
+          <option value="it">Italiano</option>
+          <option value="en">Inglese</option>
+          <option value="fr">Francese</option>
+          <option value="es">Spagnolo</option>
+          <option value="de">Tedesco</option>
+          <option value="pt">Portoghese</option>
+        </select>
+      </label>
+    </article>
+    <details id="help">
+      <summary>
+        <svg class="phone" viewBox="0 0 32 32" aria-hidden="true"><path fill="#118455" stroke="none" d="M16 1a15 15 0 1 1-7.5 28L1 31l2-7.5A15 15 0 0 1 16 1Z"/><path fill="white" stroke="none" d="M10 8q-4 1-2 6c2 5 6 9 12 10q5 0 5-5l-5-2-2 2q-4-1-6-6l2-1-2-4Z"/></svg>
+        <span>Come fare con WhatsApp</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <ol id="desktop">
+        <li>Apri la chat su <strong>WhatsApp Web</strong>.</li>
+        <li>Apri il menu del vocale e scegli <strong>Scarica</strong>.</li>
+        <li>Torna qui, premi <strong>Scegli audio</strong> e seleziona il file nella cartella <strong>Download</strong>.</li>
+      </ol>
+      <ol id="android" hidden>
+        <li>In <strong>WhatsApp</strong>, tieni premuto il vocale.</li>
+        <li>Tocca i tre puntini in alto, poi <strong>Condividi</strong>.</li>
+        <li>Scegli <strong>Audio Transcription</strong>. Il testo apparirà da solo.</li>
+      </ol>
+    </details>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>
+      L’audio resta sul tuo dispositivo.
+    </footer>
+  </main>
+</body>
+</html>
