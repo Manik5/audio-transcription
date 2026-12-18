@@ -1,0 +1,135 @@
+@font-face {
+  font-family: Atkinson;
+  src: url("vendor/atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --ink: #122541;
+  --subtle: #405570;
+  --blue: #164ac3;
+  --edge: #d7e1ef;
+  font-size: 125%;
+}
+:root.large { font-size: 165% }
+body {
+  margin: 0;
+  background: #f2f6fc;
+  color: var(--ink);
+  font: 1rem/1.45 Atkinson, system-ui, sans-serif;
+}
+header { background: white; border-bottom: 1px solid var(--edge) }
+.bar, .brand, button, footer, summary, #settings, .actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+}
+.bar {
+  flex-wrap: wrap;
+  margin: auto;
+  max-width: 1160px;
+  padding: 16px 5%;
+  justify-content: space-between;
+}
+.brand { font-size: 1.22rem; letter-spacing: -.025em; font-weight: 750; line-height: 1.05 }
+svg { flex: none; width: 1.25em; height: 1.25em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+button, select, summary { cursor: pointer; font: inherit; color: inherit; font-weight: 650 }
+button, select {
+  min-height: 50px;
+  border-radius: 14px;
+  background: white;
+  padding: .5rem .85rem;
+  border: 1.5px solid #9aacc4;
+  line-height: 1.2;
+}
+button { margin: 0 auto }
+#enlarge { margin: 0; font-size: .92rem; color: var(--blue); border-color: #b7c8e3; gap: .35rem; padding: 8px 14px }
+#enlarge b { font-size: 1.15rem }
+.large #enlarge { background: #e2edff; border-color: var(--blue) }
+main { width: min(680px, 94%); margin: clamp(20px, 5vh, 60px) auto 0 }
+article, details {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 26px;
+  box-shadow: 0 7px 25px #17458109, 0 2px 3px #17458107;
+}
+article { text-align: center; padding: 1.6rem 2rem 0 }
+.illustration { display: block; width: min(245px, 75%); height: auto; margin: 0 auto .8rem }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.25rem); letter-spacing: -.035em; font-weight: 760; line-height: 1.12; outline: none }
+p { margin: .55rem 0 1.3rem; color: var(--subtle); font-size: 1.1rem }
+.primary, .secondary {
+  width: min(100%, 410px);
+  min-height: 3.4rem;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.primary { background: var(--blue); box-shadow: 0 4px 8px #114aba22; color: white }
+.link { font-size: 1rem; color: var(--blue); border: none; margin: .4rem auto }
+#settings {
+  border-top: 1px solid var(--edge);
+  margin-top: .75rem;
+  padding: .9rem 0;
+  gap: .9rem;
+  flex-wrap: wrap;
+  font-weight: 500;
+  color: var(--subtle);
+}
+select { color: var(--ink); padding: .4rem .55rem; max-width: 100%; border-radius: 12px }
+details { margin-top: 1rem; border-radius: 20px; font-size: 1.05rem }
+summary { justify-content: start; padding: 1rem 1.35rem; gap: .8rem; border-radius: inherit; list-style: none }
+summary::-webkit-details-marker { display: none }
+.phone { width: 1.75rem; height: 1.75rem }
+.chevron { margin-left: auto }
+details[open] .chevron { transform: rotate(180deg) }
+ol { margin: 0 1.35rem; padding: 0 0 1.2rem 1.5rem }
+li { padding-left: .3rem; margin-top: .6rem }
+li::marker { font-weight: 750; color: var(--blue) }
+footer { margin: 1.3rem 0; font-size: .95rem; color: var(--subtle); text-align: center; gap: .35rem }
+#busy, #problem { padding: 1.2rem 0 2rem }
+.spinner { width: 70px; height: 70px; border: 8px solid #dce8ff; border-top-color: var(--blue); border-radius: 50%; margin: 0 auto 1.5rem; animation: spin 1.2s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none } }
+#text {
+  margin: 1.3rem 0;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  text-align: start;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.actions { flex-wrap: wrap }
+.actions button { flex: 1 1 10rem; font-size: 1.05rem; min-height: 3rem }
+#notice { font-size: .95rem; margin: 1rem 0 .4rem }
+:is(button, select, summary):focus-visible { outline: 4px solid #a04300; outline-offset: 3px }
+@media (hover: hover) {
+  button:hover, summary:hover, select:hover { background-color: #edf4ff }
+  .primary:hover { background-color: #0c379d }
+}
+@media (max-width: 600px) {
+  .bar { padding: 12px 4%; gap: 8px; flex-wrap: nowrap }
+  .large .bar { flex-wrap: wrap; justify-content: center }
+  .brand { max-width: 9em; font-size: 1rem; gap: .4rem }
+  .brand img { width: 40px; height: 40px }
+  #enlarge { font-size: .85rem; padding: 7px 9px }
+  main { margin-top: 16px }
+  article { padding: 1.05rem .85rem 0; border-radius: 21px }
+  .illustration { width: min(195px, 70%); margin-bottom: .7rem }
+  p { font-size: 1rem; margin-bottom: 1rem }
+  #settings { padding: .7rem 0; gap: .45rem; font-size: .95rem }
+  select { padding: 6px }
+  .link { padding-inline: .3rem }
+  details { margin-top: 14px; font-size: 1rem }
+  summary { padding: .8rem; gap: .6rem }
+  footer { margin: 1rem 0; font-size: .9rem }
+}
+@media (max-width: 390px) {
+  #enlarge b { display: none }
+  .large .brand { max-width: none }
+}
